@@ -14,6 +14,7 @@ https://www.gov.uk/
 2. Unused CSS
 3. Unused JavaScript
 4. Render-blocking resources
+5. | Keyboard-only navigation | Not verified | Pending | QA team |
 
 ## Manual Testing
 - Keyboard navigation: Pending
