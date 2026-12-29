@@ -64,6 +64,15 @@
         </tbody>
       </table>
     </section>
+    
+<!-- Reports Section -->
+<section id="reports">
+  <h2>Reports</h2>
+  <article>
+    <h3>Monthly Report</h3>
+    <p>View monthly dashboard performance and activity reports.</p>
+  </article>
+</section>
 
     <!-- Accessible Form -->
     <section id="settings">
