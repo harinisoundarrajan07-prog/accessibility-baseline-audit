@@ -1,0 +1,103 @@
+
+<!-- Accessible Dashboard Components -->
+
+<!-- Navigation Header -->
+<header>
+  <h1>Enterprise Dashboard</h1>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="#reports">Reports</a>
+    <a href="#settings">Settings</a>
+  </nav>
+</header>
+
+<!-- Main Layout -->
+<main>
+  <aside aria-label="Sidebar">
+    <h2>Dashboard Menu</h2>
+    <nav aria-label="Sidebar navigation">
+      <a href="#overview">Overview</a>
+      <a href="#users">Users</a>
+      <a href="#reports">Reports</a>
+    </nav>
+  </aside>
+
+  <section id="overview">
+    <h2>Dashboard Overview</h2>
+
+    <article>
+      <h3>Welcome</h3>
+      <p>Welcome to the accessible enterprise dashboard.</p>
+    </article>
+  </section>
+
+  <!-- Accessible Data Table -->
+  <section id="users">
+    <h2>User Details</h2>
+    <table>
+      <caption>Registered Users</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Role</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Arun</td>
+          <td>Admin</td>
+          <td>Active</td>
+        </tr>
+        <tr>
+          <td>Priya</td>
+          <td>Editor</td>
+          <td>Active</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Accessible Form -->
+  <section id="settings">
+    <h2>Contact Form</h2>
+    <form>
+      <fieldset>
+        <legend>User Information</legend>
+
+        <label for="username">Name</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          required
+          aria-label="Enter your name">
+
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required>
+
+        <button type="submit">Submit</button>
+      </fieldset>
+    </form>
+  </section>
+
+  <!-- Accessible Modal Dialog -->
+  <section aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Information Dialog</h2>
+    <dialog open aria-labelledby="modal-title">
+      <h3 id="modal-title">Welcome!</h3>
+      <p>This is an accessible dialog example.</p>
+      <form method="dialog">
+        <button type="submit">Close</button>
+      </form>
+    </dialog>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Enterprise Dashboard</p>
+</footer>
