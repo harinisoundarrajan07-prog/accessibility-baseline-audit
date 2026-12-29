@@ -27,3 +27,24 @@ https://www.gov.uk/
 
 ## Status
 Initial audit completed. Manual testing pending.
+
+## Manual Navigation Review
+
+- Search functionality: Passed
+- Search results navigation: Passed
+- Passport page links: Passed
+- Mobile text readability: Passed
+- Keyboard-only testing: Pending
+
+## Testing Limitations
+Testing was performed using a mobile phone.
+External keyboard testing was not available.
+
+## Remediation Ownership
+Frontend team: Performance improvements.
+QA team: Keyboard navigation and focus testing.
+
+## Next Steps
+- Collect Lighthouse screenshots.
+- Complete keyboard-only testing.
+- Verify five issues with evidence.
