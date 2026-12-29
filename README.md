@@ -34,3 +34,42 @@ Project Structure
 Project Status
 
 In Progress
+
+## Project Architecture
+
+This project follows a monorepo architecture.
+
+## Folder Structure
+
+- client/ - Frontend user interface
+- server/ - Backend server
+- docs/ - Audit reports and evidence
+- tests/ - Testing documentation
+
+## Architecture Boundaries
+
+- Client handles the user interface.
+- Server handles backend requests.
+- Docs stores audit findings.
+- Tests verifies project functionality.
+
+## First Vertical Feature Slice
+
+Feature: Accessible Homepage
+
+1. Display a clear page heading.
+2. Provide an accessible main content area.
+3. Connect the client with the server.
+4. Verify navigation and accessibility.
+
+## Local Setup
+
+Requirements:
+- Node.js
+- Git
+
+Start the server:
+node server/index.js
+
+Open in browser:
+http://localhost:3000
