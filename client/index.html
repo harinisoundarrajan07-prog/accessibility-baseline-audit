@@ -4,28 +4,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dynamic Dashboard</title>
+  <title>Smart Post Management Dashboard</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
   <header>
-    <h1>Dynamic Dashboard</h1>
-    <p>Live Data Management System</p>
+    <h1>Smart Post Management</h1>
+    <p>Production Capstone Project</p>
   </header>
 
   <main>
-    <section aria-labelledby="posts-heading">
-      <h2 id="posts-heading">Posts Dashboard</h2>
+    <section id="login-section">
+      <h2>Admin Login</h2>
+      <input id="username" placeholder="Enter username">
+      <input id="password" type="password" placeholder="Enter password">
+      <button id="login-btn">Login</button>
+      <p id="login-message" aria-live="polite"></p>
+    </section>
 
-      <label for="search">Search Posts</label>
-      <input
-        type="search"
-        id="search"
-        placeholder="Search posts..."
-      >
+    <section id="dashboard" hidden>
+      <h2>Posts Dashboard</h2>
+      <button id="logout-btn">Logout</button>
 
-      <label for="category">Filter by Category</label>
+      <h3>Add New Post</h3>
+      <input id="new-title" placeholder="Post title">
+      <textarea id="new-body" placeholder="Post description"></textarea>
+      <button id="add-btn">Add Post</button>
+
+      <h3>Manage Posts</h3>
+      <input type="search" id="search" placeholder="Search posts...">
+
       <select id="category">
         <option value="all">All Categories</option>
         <option value="1">User 1</option>
@@ -33,7 +42,6 @@
         <option value="3">User 3</option>
       </select>
 
-      <label for="sort">Sort Posts</label>
       <select id="sort">
         <option value="default">Default</option>
         <option value="ascending">Title A-Z</option>
@@ -42,16 +50,14 @@
 
       <p id="loading" aria-live="polite"></p>
       <p id="error-message" role="alert"></p>
-
       <div id="post-list"></div>
     </section>
   </main>
 
   <footer>
-    <p>Dynamic Dashboard Project</p>
+    <p>Smart Post Management Dashboard</p>
   </footer>
 
-  <script type="module" src="app.js"></script>
-
+  <script type="module" src="./App.js"></script>
 </body>
 </html>
