@@ -1,37 +1,106 @@
 
 import { fetchPosts } from "./api.js";
 
-const searchInput = document.querySelector("#search");
-const category = document.querySelector("#category");
-const sort = document.querySelector("#sort");
-const postList = document.querySelector("#post-list");
-const errorMessage = document.querySelector("#error-message");
-const loadingMessage = document.querySelector("#loading");
+const $ = id => document.getElementById(id);
+
+const loginSection = $("login-section");
+const dashboard = $("dashboard");
+const username = $("username");
+const password = $("password");
+const loginMessage = $("login-message");
+
+const searchInput = $("search");
+const category = $("category");
+const sort = $("sort");
+const postList = $("post-list");
 
 let posts = [];
+let loggedIn = sessionStorage.getItem("loggedIn") === "true";
+
+function savePosts() {
+  localStorage.setItem("posts", JSON.stringify(posts));
+}
+
+function showDashboard() {
+  loginSection.hidden = loggedIn;
+  dashboard.hidden = !loggedIn;
+
+  if (loggedIn) {
+    loadPosts();
+  }
+}
+
+$("login-btn").addEventListener("click", () => {
+  if (username.value.trim() && password.value.trim()) {
+    loggedIn = true;
+    sessionStorage.setItem("loggedIn", "true");
+    loginMessage.textContent = "Login successful!";
+    showDashboard();
+  } else {
+    loginMessage.textContent = "Enter username and password.";
+  }
+});
+
+$("logout-btn").addEventListener("click", () => {
+  loggedIn = false;
+  sessionStorage.removeItem("loggedIn");
+  showDashboard();
+});
 
 function displayPosts(items) {
   postList.replaceChildren();
+
+  if (!items.length) {
+    postList.textContent = "No posts found.";
+    return;
+  }
 
   items.forEach(post => {
     const article = document.createElement("article");
     const heading = document.createElement("h3");
     const paragraph = document.createElement("p");
+    const editButton = document.createElement("button");
+    const deleteButton = document.createElement("button");
 
     heading.textContent = post.title;
     paragraph.textContent = post.body;
 
-    article.append(heading, paragraph);
+    editButton.textContent = "Edit";
+    deleteButton.textContent = "Delete";
+
+    editButton.addEventListener("click", () => {
+      const newTitle = prompt("Edit title:", post.title);
+      if (newTitle === null || !newTitle.trim()) return;
+
+      const newBody = prompt("Edit description:", post.body);
+      if (newBody === null) return;
+
+      posts = posts.map(item =>
+        item.id === post.id
+          ? { ...item, title: newTitle.trim(), body: newBody.trim() }
+          : item
+      );
+
+      savePosts();
+      updateView();
+    });
+
+    deleteButton.addEventListener("click", () => {
+      if (confirm("Delete this post?")) {
+        posts = posts.filter(item => item.id !== post.id);
+        savePosts();
+        updateView();
+      }
+    });
+
+    article.append(heading, paragraph, editButton, deleteButton);
     postList.appendChild(article);
   });
-
-  if (!items.length) {
-    postList.textContent = "No matching posts found.";
-  }
 }
 
 function updateView() {
   const query = searchInput.value.toLowerCase();
+
   let filtered = posts.filter(post =>
     post.title.toLowerCase().includes(query) &&
     (category.value === "all" ||
@@ -47,20 +116,45 @@ function updateView() {
   displayPosts(filtered);
 }
 
+$("add-btn").addEventListener("click", () => {
+  const title = $("new-title").value.trim();
+  const body = $("new-body").value.trim();
+
+  if (!title || !body) {
+    alert("Enter both title and description.");
+    return;
+  }
+
+  posts.unshift({
+    id: Date.now(),
+    userId: 1,
+    title,
+    body
+  });
+
+  savePosts();
+
+  $("new-title").value = "";
+  $("new-body").value = "";
+
+  updateView();
+});
+
 async function loadPosts() {
-  loadingMessage.textContent = "Loading posts...";
-  errorMessage.textContent = "";
+  $("loading").textContent = "Loading posts...";
+  $("error-message").textContent = "";
 
   try {
-    posts = await fetchPosts();
+    const cached = JSON.parse(localStorage.getItem("posts") || "null");
 
-    try {
-      localStorage.setItem("posts", JSON.stringify(posts));
-    } catch {
-      console.warn("Cache unavailable");
+    if (Array.isArray(cached) && cached.length) {
+      posts = cached;
+    } else {
+      posts = await fetchPosts();
+      savePosts();
     }
-  } catch {
-    errorMessage.textContent = "Unable to load live data.";
+  } catch (error) {
+    $("error-message").textContent = "Unable to load posts.";
     try {
       posts = JSON.parse(localStorage.getItem("posts") || "[]");
       if (!Array.isArray(posts)) posts = [];
@@ -68,7 +162,7 @@ async function loadPosts() {
       posts = [];
     }
   } finally {
-    loadingMessage.textContent = "";
+    $("loading").textContent = "";
     updateView();
   }
 }
@@ -77,4 +171,4 @@ searchInput.addEventListener("input", updateView);
 category.addEventListener("change", updateView);
 sort.addEventListener("change", updateView);
 
-loadPosts();
+showDashboard();
