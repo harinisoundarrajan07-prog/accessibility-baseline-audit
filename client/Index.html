@@ -1,13 +1,57 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Accessibility Audit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Dashboard</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <header>
+    <h1>Dynamic Dashboard</h1>
+    <p>Live Data Management System</p>
+  </header>
+
   <main>
-    <h1>Accessibility Audit Project</h1>
-    <p>Welcome to our public service audit project.</p>
+    <section aria-labelledby="posts-heading">
+      <h2 id="posts-heading">Posts Dashboard</h2>
+
+      <label for="search">Search Posts</label>
+      <input
+        type="search"
+        id="search"
+        placeholder="Search posts..."
+      >
+
+      <label for="category">Filter by Category</label>
+      <select id="category">
+        <option value="all">All Categories</option>
+        <option value="1">User 1</option>
+        <option value="2">User 2</option>
+        <option value="3">User 3</option>
+      </select>
+
+      <label for="sort">Sort Posts</label>
+      <select id="sort">
+        <option value="default">Default</option>
+        <option value="ascending">Title A-Z</option>
+        <option value="descending">Title Z-A</option>
+      </select>
+
+      <p id="loading" aria-live="polite"></p>
+      <p id="error-message" role="alert"></p>
+
+      <div id="post-list"></div>
+    </section>
   </main>
+
+  <footer>
+    <p>Dynamic Dashboard Project</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+
 </body>
 </html>
