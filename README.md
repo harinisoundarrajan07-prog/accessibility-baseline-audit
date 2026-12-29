@@ -1,75 +1,79 @@
 
-Accessibility Baseline & Repository Architecture Audit
+# Smart Post Management Dashboard
 
-Project Overview
+## Project Overview
+Smart Post Management Dashboard is a responsive web application designed to manage posts easily using JavaScript and API integration.
 
-This project focuses on auditing the accessibility of a public service website and building a maintainable full-stack project foundation.
+## Features
+- Login Simulation
+- Add New Posts
+- Edit Existing Posts
+- Delete Posts
+- Search Posts
+- Category Filtering
+- Sort Posts (A-Z and Z-A)
+- Local Storage Persistence
+- API Integration
+- Responsive Design
 
-Website Selected
+## Technologies Used
+- HTML5
+- CSS3
+- JavaScript
+- Fetch API
+- Local Storage
+- GitHub Pages
 
-https://www.gov.uk/
+## Project Structure
 
-Lighthouse Audit Results
+```text
+project/
+├── client/
+│   ├── index.html
+│   ├── App.js
+│   └── api.js
+├── style.css
+└── README.md
+```
 
-- Performance: 78/100
-- Accessibility: 100/100
-- Best Practices: 100/100
-- SEO: 100/100
+## Application Architecture
 
-Project Objectives
+```text
+User
+ |
+ v
+HTML User Interface
+ |
+ v
+App.js
+ |
+ v
+API.js
+ |
+ v
+JSONPlaceholder API
+```
 
-- Conduct accessibility testing.
-- Document five verified findings.
-- Perform keyboard navigation testing.
-- Create a full-stack architecture.
-- Maintain audit evidence and test cases.
+## Setup Instructions
 
-Project Structure
+1. Clone the GitHub repository.
+2. Open the project folder.
+3. Run the application using a local development server.
+4. Open client/index.html in your browser.
 
-- client/ – Frontend
-- server/ – Backend
-- docs/ – Audit reports and screenshots
-- tests/ – Test cases
+## Data Management
 
-Project Status
+The application uses Local Storage to save and manage posts in the browser.
 
-In Progress
+## Deployment
 
-## Project Architecture
+The project is configured for GitHub Pages deployment.
 
-This project follows a monorepo architecture.
+## Author
+Harini
 
-## Folder Structure
+## Internship Domain
+Full Stack Web Development
 
-- client/ - Frontend user interface
-- server/ - Backend server
-- docs/ - Audit reports and evidence
-- tests/ - Testing documentation
-
-## Architecture Boundaries
-
-- Client handles the user interface.
-- Server handles backend requests.
-- Docs stores audit findings.
-- Tests verifies project functionality.
-
-## First Vertical Feature Slice
-
-Feature: Accessible Homepage
-
-1. Display a clear page heading.
-2. Provide an accessible main content area.
-3. Connect the client with the server.
-4. Verify navigation and accessibility.
-
-## Local Setup
-
-Requirements:
-- Node.js
-- Git
-
-Start the server:
-node server/index.js
-
-Open in browser:
-http://localhost:3000
+## Project Type
+Production Capstone Project
