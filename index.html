@@ -4,121 +4,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Accessible Enterprise Dashboard">
-  <title>Enterprise Dashboard</title>
+  <meta name="description" content="Smart Post Management Dashboard">
+  <title>Smart Post Management Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
   <header>
-    <h1>Enterprise Dashboard</h1>
-    <nav aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#analytics">Analytics</a>
-      <a href="#users">Users</a>
-      <a href="#contact">Contact</a>
-      <a href="components.html">Components</a>
-    </nav>
+    <h1>Smart Post Management Dashboard</h1>
+    <p>Production Capstone Project</p>
   </header>
 
-  <div class="dashboard-layout">
+  <main>
+    <section id="login-section">
+      <h2>Admin Login</h2>
+      <input id="username" placeholder="Enter username">
+      <input id="password" type="password" placeholder="Enter password">
+      <button id="login-btn">Login</button>
+      <p id="login-message" aria-live="polite"></p>
+    </section>
 
-    <aside aria-label="Sidebar navigation">
-      <h2>Menu</h2>
-      <nav aria-label="Dashboard menu">
-        <a href="#home">Dashboard</a>
-        <a href="#analytics">Reports</a>
-        <a href="#users">User Management</a>
-        <a href="#contact">Settings</a>
-      </nav>
-    </aside>
+    <section id="dashboard" hidden>
+      <h2>Posts Dashboard</h2>
+      <button id="logout-btn">Logout</button>
 
-    <main id="home">
+      <h3>Add New Post</h3>
+      <input id="new-title" placeholder="Post title">
+      <textarea id="new-body" placeholder="Post description"></textarea>
+      <button id="add-btn">Add Post</button>
 
-      <section aria-labelledby="welcome-title">
-        <h2 id="welcome-title">Welcome to Your Dashboard</h2>
-        <p>Manage your data and monitor performance easily.</p>
-      </section>
+      <h3>Manage Posts</h3>
+      <input type="search" id="search" placeholder="Search posts">
 
-      <section id="analytics">
-        <h2>Analytics Overview</h2>
+      <select id="category">
+        <option value="all">All Categories</option>
+        <option value="1">User 1</option>
+        <option value="2">User 2</option>
+        <option value="3">User 3</option>
+      </select>
 
-        <article class="card">
-          <h3>Total Users</h3>
-          <p>1,250</p>
-        </article>
+      <select id="sort">
+        <option value="default">Default</option>
+        <option value="ascending">Title A-Z</option>
+        <option value="descending">Title Z-A</option>
+      </select>
 
-        <article class="card">
-          <h3>Active Projects</h3>
-          <p>24</p>
-        </article>
-
-        <article class="card">
-          <h3>Completed Tasks</h3>
-          <p>86</p>
-        </article>
-      </section>
-
-      <section id="users">
-        <h2>User Details</h2>
-
-        <table>
-          <caption>Registered User Information</caption>
-          <thead>
-            <tr>
-              <th scope="col">Name</th>
-              <th scope="col">Role</th>
-              <th scope="col">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Arun</td>
-              <td>Admin</td>
-              <td>Active</td>
-            </tr>
-            <tr>
-              <td>Priya</td>
-              <td>Developer</td>
-              <td>Active</td>
-            </tr>
-            <tr>
-              <td>Rahul</td>
-              <td>Manager</td>
-              <td>Pending</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="contact">
-        <h2>Contact Form</h2>
-
-        <form action="#" method="get">
-          <fieldset>
-            <legend>Enter Your Details</legend>
-
-            <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" required>
-
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" required>
-
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required></textarea>
-
-            <button type="submit">Submit</button>
-          </fieldset>
-        </form>
-      </section>
-
-    </main>
-  </div>
+      <p id="loading" aria-live="polite"></p>
+      <p id="error-message" role="alert"></p>
+      <div id="post-list"></div>
+    </section>
+  </main>
 
   <footer>
-    <p>&copy; 2026 Enterprise Dashboard. All rights reserved.</p>
+    <p>Smart Post Management Dashboard</p>
   </footer>
 
+  <script type="module" src="client/App.js"></script>
 </body>
 </html>
